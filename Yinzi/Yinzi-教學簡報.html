@@ -376,9 +376,9 @@ a.link{color:var(--accent)}
 <section class="slide" data-sec="回合流程" data-from="board" data-rect="328,117,605,148" data-rectpc="37.78,3.77,39.35,6.15">
 <h2>⛵ 造船 <small>Construct Boats</small></h2>
 <div class="stack" style="--pic:26%"><div class="pic" data-img="boat_track"></div><div class="side"><ol class="steps tight" style="--n:3">
-<li data-n="1" data-box="78,98,112,138" data-zoom="0" data-pc="4.71,6.67,10.00,88.89"><b>每次:還 1 個木頭</b><div class="more">圓柱前進 1 格。</div></li>
+<li data-n="1" data-box="78,98,112,138" data-zoom="0" data-pc="4.71,6.67,10.00,88.89"><b>每次:付 1 個木頭</b><div class="more">放回圖板資源區,圓柱前進 1 格。</div></li>
 <li data-n="2" data-box="136,98,368,138" data-zoom="0" data-pc="21.76,6.67,68.24,88.89"><b>格子下的數字 = 船運量</b><div class="more">1 · 2 · 2 · 3 · 3 · 4 · 4 · 5 · 6。不是每一步都變強。</div></li>
-<li data-n="3" data-box="368,98,388,138" data-zoom="0" data-pc="90.00,6.67,5.88,88.89"><b>終局每點 2 分</b></li>
+<li data-n="3" data-box="368,98,388,138" data-zoom="0" data-pc="90.00,6.67,5.88,88.89"><b>終局:船運量 × 2 分</b><div class="more">看圓柱那格的數字,不是走了幾格。船運量 4 → 8 分。</div></li>
 </ol></div></div>
 </section>
 
@@ -395,16 +395,30 @@ a.link{color:var(--accent)}
 
 <section class="slide" data-sec="回合流程" data-static>
 <h2>造船 <span class="kind">📖 規則書範例</span></h2>
-<div class="stack" style="--pic:34%"><div class="pic" data-img="ex_boat"></div><div class="side"><p>Marion 還 3 個木頭,圓柱前進 3 格。</p><p>船運量從 <b>2</b> 變 <b>4</b>。</p></div></div>
+<div class="stack" style="--pic:34%"><div class="pic" data-img="ex_boat"></div><div class="side"><p>Marion 付 3 個木頭(放回資源區),圓柱前進 3 格。</p><p>船運量從 <b>2</b> 變 <b>4</b>。</p></div></div>
+</section>
+
+<section class="slide" data-sec="回合流程" data-static>
+<h2>買作物板塊｜兩個時機</h2>
+<div class="body"><table>
+<tr><th></th><th>A 選獎勵時順便買</th><th>B 打卡做「種植」</th></tr>
+<tr><td>什麼時候</td><td>每輪開頭選獎勵(順位)時</td><td>輪到你,打卡到「種植」</td></tr>
+<tr><td>買哪一片</td><td>只能買獎勵格<b>正上方</b>那片</td><td>作物軌<b>任一片</b></td></tr>
+<tr><td>價格</td><td colspan="2" class="c">那一欄印的 1 / 2 / 3 銅錢</td></tr>
+<tr><td>買幾片</td><td>最多 1 片,可不買</td><td>整個行動最多 1 片(用掉 1 次)</td></tr>
+<tr><td>放哪裡</td><td colspan="2" class="c">任何空格(沒方塊、沒工坊),放 <b>2 個</b>自己的方塊</td></tr>
+<tr><td>算行動嗎</td><td>不算,不用卡、不用工人</td><td>算,五個運勢行動之一</td></tr>
+<tr><td>補板塊</td><td>全部人選完才一起補</td><td>買完馬上左靠補 1 片</td></tr>
+</table></div>
 </section>
 
 <section class="slide" data-sec="回合流程" data-from="board" data-rect="246,233,411,372" data-rectpc="26.14,26.79,23.44,27.58">
 <h2>🌾 種植 <small>Plant Crops</small></h2>
 <div class="split" style="--pic:40%"><div class="pics"><div class="pic" data-img="plant_field" style="flex:3"></div><div class="pic" data-img="crop_track"></div></div><div class="side"><ol class="steps tight">
-<li data-n="1"><b>空田放 1 個方塊</b><div class="more">沒方塊、沒工坊的格子。要有作物:印好的(高麗菜、水果、小麥、鹽)或空著的作物板塊。</div></li>
-<li data-n="2"><b>稻米田放 2 個</b><div class="more">圖示是兩個碗。</div></li>
-<li data-n="3"><b>整個行動可有 1 次改買板塊</b><div class="more">作物軌任一片,付 1/2/3 銅錢,放到任何空格,放 <b>2 個</b>。之後軌道左靠補 1 片。</div></li>
-<li data-n="4"><b>可蓋掉空的作物板塊</b><div class="more">收成後空掉的板塊,再種只放 1 個。</div></li>
+<li data-n="1"><b>卡上的運勢值 = 種幾次</b><div class="more">每一次,從下面 A、B 選一種做。</div></li>
+<li data-n="A"><b>免費種:空田放 1 個方塊</b><div class="more">沒方塊、沒工坊的格子,要有作物:印好的(高麗菜、水果、小麥、鹽)或空著的作物板塊。<b>稻米田放 2 個。</b></div></li>
+<li data-n="B"><b>買板塊種:整個行動限 1 次</b><div class="more">作物軌<b>任一片</b>,付 1/2/3 銅錢,放到任何空格,放 <b>2 個</b>。之後軌道左靠補 1 片。</div></li>
+<li data-n="2"><b>新板塊可蓋掉空的作物板塊</b><div class="more">收成後空掉的板塊,再免費種只放 1 個。</div></li>
 <li data-n="!"><b><em>鹽永遠不能被蓋</em></b><div class="more">作物板塊、工坊都不行。</div></li>
 </ol></div></div>
 </section>
@@ -783,7 +797,7 @@ a.link{color:var(--accent)}
 <section class="slide" data-sec="計分">
 <h2>計分項目</h2>
 <div class="split flip" style="--pic:22%"><div class="pic" data-img="scorepad"></div><div class="side"><ol class="steps tight">
-<li data-n="1"><b>⛵ 長江船</b><div class="more">船運量每 1 點 2 分。</div></li>
+<li data-n="1"><b>⛵ 長江船</b><div class="more">圓柱所在格的船運量 × 2 分。</div></li>
 <li data-n="2"><b>🏭 工坊</b><div class="more">I 級 2、II 級 3、III 級 5。</div></li>
 <li data-n="3"><b>🏺 商品</b><div class="more">東方:國家格 2、公共池 1。歐洲:國家格 3、公共池 2。使節各 +1。還在工坊或海岸船上的每個 1 分。</div></li>
 <li data-n="4"><b>⚔️ 戰功</b><div class="more">戰功格上的圓片:4 或 2 分。</div></li>
