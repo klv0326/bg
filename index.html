@@ -25,25 +25,48 @@ body{
   font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","Microsoft JhengHei",sans-serif;
   line-height:1.6;
 }
-main{max-width:760px; margin:0 auto; padding:48px 16px 64px}
+main{max-width:1320px; margin:0 auto; padding:40px 20px 64px}
 h1{font-size:2rem; margin:0 0 4px}
-.lead{color:var(--muted); margin:0 0 32px}
-.games{display:grid; gap:16px}
+.lead{color:var(--muted); margin:0 0 20px}
+.search{position:sticky; top:0; z-index:5; background:var(--bg); padding:8px 0 12px; margin-bottom:8px}
+.search-box{position:relative; max-width:640px}
+.search input{
+  width:100%; font:inherit; font-size:1.05rem; color:var(--text);
+  background:var(--card); border:1px solid var(--border); border-radius:999px;
+  padding:12px 44px 12px 20px; outline:none; -webkit-appearance:none; appearance:none;
+}
+.search input:focus{border-color:var(--accent)}
+.search .clear{
+  position:absolute; right:8px; top:50%; transform:translateY(-50%);
+  width:32px; height:32px; border:0; border-radius:50%; cursor:pointer;
+  background:transparent; color:var(--muted); font-size:1.2rem; display:none;
+}
+.search.has-text .clear{display:block}
+.count{color:var(--muted); font-size:.85rem; margin:8px 0 0 4px}
+.empty{display:none; color:var(--muted); text-align:center; padding:48px 0}
+.games{display:grid; gap:16px; grid-template-columns:minmax(0,1fr)}
+@media (min-width:600px){.games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:900px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1200px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .game{
-  display:block; text-decoration:none; color:inherit;
+  display:grid; grid-template-columns:auto auto 1fr; grid-template-rows:auto 1fr auto; align-items:start;
+  text-decoration:none; color:inherit; min-width:0;
   background:var(--card); border:1px solid var(--border); border-radius:14px;
   padding:20px 22px; transition:border-color .15s, transform .15s;
 }
 .game:hover,.game:focus-visible{border-color:var(--accent); transform:translateY(-2px); outline:none}
-.game h2{margin:0; font-size:1.3rem}
-.game .en{color:var(--muted); font-weight:500; font-size:.95rem; margin-left:6px}
+.game[hidden]{display:none}
+.game h2,.game p{grid-column:1/-1}
+.game h2{margin:0; font-size:1.2rem; line-height:1.35}
+.game .en{display:block; color:var(--muted); font-weight:500; font-size:.85rem; margin:2px 0 0}
 .game .lang{font-size:.75rem; font-weight:700; color:var(--accent); border:1px solid var(--accent); border-radius:6px; padding:0 6px; margin-left:8px; vertical-align:middle}
-.game p{margin:8px 0 12px; color:var(--muted)}
+.game p{margin:8px 0 12px; color:var(--muted); font-size:.92rem}
 .go{
-  display:inline-block; font-size:.9rem; font-weight:600; color:var(--accent);
+  display:inline-block; justify-self:start; font-size:.9rem; font-weight:600; color:var(--accent);
   background:var(--accent-soft); padding:4px 12px; border-radius:999px;
 }
-a.go{text-decoration:none;margin-right:8px}
+a.go{text-decoration:none}
+a.go + a.go{margin-left:8px}
 footer{margin-top:40px; font-size:.85rem; color:var(--muted)}
 </style>
 </head>
@@ -52,7 +75,15 @@ footer{margin-top:40px; font-size:.85rem; color:var(--muted)}
   <h1>🎲 桌遊中文規則</h1>
   <p class="lead">英文規則書整理成的中文說明，附原文截圖對照。</p>
 
-  <div class="games">
+  <div class="search" id="search">
+    <div class="search-box">
+      <input id="q" type="search" placeholder="搜尋遊戲：中文或英文名，不必打完整（例如「傘城」「hs」）" autocomplete="off" aria-label="搜尋遊戲">
+      <button class="clear" id="clear" type="button" aria-label="清除">✕</button>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+
+  <div class="games" id="games">
     <a class="game" href="Agueda/Agueda-%E4%B8%AD%E6%96%87%E8%A6%8F%E5%89%87.html">
       <h2>☂️ 傘之城<span class="en">Águeda: City of Umbrellas</span></h2>
       <p>葡萄牙小鎮的街頭藝術家：從市場拿傘、排傘、翻壁畫、招待遊客得分，最美的街道贏。</p>
@@ -313,7 +344,60 @@ footer{margin-top:40px; font-size:.85rem; color:var(--muted)}
     </div>
   </div>
 
+  <div class="empty" id="empty">找不到符合的遊戲 🤔</div>
+
   <footer>規則內容僅供個人學習參考，版權屬原出版商所有。</footer>
 </main>
+<script>
+(function(){
+  var q=document.getElementById('q'), box=document.getElementById('search'),
+      cnt=document.getElementById('count'), empty=document.getElementById('empty'),
+      wrap=document.getElementById('games');
+  var cards=[].slice.call(wrap.children).map(function(el,i){
+    var h=el.querySelector('h2'), en=el.querySelector('.en');
+    var zh=(h.textContent).replace(en?en.textContent:'','');
+    return {el:el,i:i,name:norm(zh+' '+(en?en.textContent:'')),desc:norm(el.querySelector('p').textContent)};
+  });
+  function norm(t){
+    return t.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[\s\u00b7:：,，.。!！?？'"()（）\-–—&;+]+/g,'');
+  }
+  // 依序出現即可（可跳字）；回傳連續度分數，越小越好；不符回 -1
+  function subseq(hay,n){
+    var pos=0,first=-1,last=-1;
+    for(var k=0;k<n.length;k++){
+      var j=hay.indexOf(n.charAt(k),pos);
+      if(j<0)return -1;
+      if(first<0)first=j; last=j; pos=j+1;
+    }
+    return last-first-n.length+1;
+  }
+  function score(c,n){
+    var j=c.name.indexOf(n);
+    if(j>=0)return j;                  // 名稱直接包含：最優先
+    var g=subseq(c.name,n);
+    if(g>=0)return 1000+g;             // 名稱跳字符合
+    if(c.desc.indexOf(n)>=0)return 5000; // 簡介直接包含
+    return -1;
+  }
+  function run(){
+    var raw=q.value, n=norm(raw), shown=0, list=[];
+    box.classList.toggle('has-text',!!raw);
+    cards.forEach(function(c){
+      var s=n?score(c,n):0;
+      c.s=s; c.el.hidden=s<0; if(s>=0)shown++;
+    });
+    list=cards.slice().sort(function(a,b){
+      if(!n)return a.i-b.i;
+      return (a.s<0?1e9:a.s)-(b.s<0?1e9:b.s)||a.i-b.i;
+    });
+    list.forEach(function(c){wrap.appendChild(c.el)});
+    empty.style.display=shown?'none':'block';
+    cnt.textContent=n?('符合 '+shown+' / '+cards.length+' 款'):('共 '+cards.length+' 款');
+  }
+  q.addEventListener('input',run);
+  document.getElementById('clear').addEventListener('click',function(){q.value='';run();q.focus()});
+  run();
+})();
+</script>
 </body>
 </html>
